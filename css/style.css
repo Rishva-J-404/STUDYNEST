@@ -1,0 +1,1212 @@
+/* ==========================================================================
+   StudyNest - Shared Stylesheet (css/style.css)
+   Theme: Warm Collegiate Editorial Blog
+   Palette: Navy Blue (#1B365D), Soft Sky Blue (#E6F2FA), Cream (#FDFBF7),
+            and Soft Yellow (#FFF3B0)
+   ========================================================================== */
+
+/* --------------------------------------------------------------------------
+   1. CSS Variables (Design Tokens)
+   -------------------------------------------------------------------------- */
+:root {
+  /* Brand & Surface Colors */
+  --color-navy: #1b365d;
+  --color-navy-dark: #122543;
+  --color-sky: #e6f2fa;
+  --color-sky-soft: #f2f8fd;
+  --color-sky-border: #b8d8f0;
+  --color-sky-accent: #245c99;
+  --color-cream: #fdfbf7;
+  --color-white: #ffffff;
+  --color-yellow: #fff3b0;
+  --color-yellow-strong: #e5b822;
+
+  /* Text & Border Colors (WCAG AA Accessible Contrast) */
+  --color-text: #1e293b;
+  --color-muted: #475569;
+  --color-border: #d6e2ee;
+
+  /* Status Feedback Colors */
+  --color-success-bg: #ecfdf5;
+  --color-success-text: #065f46;
+  --color-success-border: #6ee7b7;
+  --color-error-bg: #fef2f2;
+  --color-error-text: #991b1b;
+  --color-error-border: #fca5a5;
+
+  /* Typography */
+  --font-sans: "Segoe UI", system-ui, -apple-system, Roboto, Arial, sans-serif;
+  --font-serif: Georgia, "Times New Roman", serif;
+  --font-mono: "Cascadia Code", Consolas, "Courier New", monospace;
+
+  /* Spacing, Radii & Shadows */
+  --radius-sm: 6px;
+  --radius-md: 12px;
+  --radius-lg: 16px;
+  --shadow-sm: 0 2px 8px rgba(27, 54, 93, 0.06);
+  --shadow-md: 0 10px 26px rgba(27, 54, 93, 0.09);
+  --container-max: 1120px;
+}
+
+/* --------------------------------------------------------------------------
+   2. Base Reset & Accessibility Defaults
+   -------------------------------------------------------------------------- */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  font-family: var(--font-sans);
+  font-size: 1rem;
+  line-height: 1.65;
+  color: var(--color-text);
+  background-color: var(--color-cream);
+}
+
+img {
+  max-width: 100%;
+  height: auto;
+  display: block;
+}
+
+/* Visible focus outline for keyboard navigation */
+:focus-visible {
+  outline: 3px solid var(--color-yellow-strong);
+  outline-offset: 2px;
+}
+
+/* Skip link appears only when tabbed into */
+.skip-link {
+  position: absolute;
+  left: -9999px;
+  top: 0;
+  background-color: var(--color-yellow);
+  color: var(--color-navy-dark);
+  padding: 0.75rem 1rem;
+  font-weight: 700;
+  text-decoration: none;
+  z-index: 1000;
+  border-radius: 0 0 var(--radius-sm) 0;
+}
+
+.skip-link:focus {
+  left: 0.5rem;
+  top: 0.5rem;
+}
+
+/* Consistent container wrapper */
+.container {
+  width: 100%;
+  max-width: var(--container-max);
+  margin: 0 auto;
+  padding: 0 1.25rem;
+}
+
+/* --------------------------------------------------------------------------
+   3. Typography & Inline Text Elements
+   -------------------------------------------------------------------------- */
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+  color: var(--color-navy);
+  line-height: 1.28;
+  margin-top: 0;
+}
+
+h1 {
+  font-size: clamp(1.9rem, 3.6vw, 2.75rem);
+  margin-bottom: 1rem;
+}
+
+h2 {
+  font-size: clamp(1.5rem, 2.5vw, 2rem);
+  margin-bottom: 0.75rem;
+}
+
+h3 {
+  font-size: 1.3rem;
+  margin-bottom: 0.5rem;
+}
+
+h4 {
+  font-size: 1.08rem;
+  margin-bottom: 0.4rem;
+  color: var(--color-sky-accent);
+}
+
+h5 {
+  font-size: 0.96rem;
+  margin-bottom: 0.3rem;
+  color: var(--color-navy);
+}
+
+h6 {
+  font-size: 0.85rem;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--color-muted);
+  margin-bottom: 0.25rem;
+}
+
+p {
+  margin-top: 0;
+  margin-bottom: 1rem;
+}
+
+a {
+  color: var(--color-sky-accent);
+  text-underline-offset: 3px;
+}
+
+a:hover {
+  color: var(--color-navy-dark);
+}
+
+/* Highlighted study takeaways using <mark> */
+mark {
+  background-color: var(--color-yellow);
+  color: var(--color-navy-dark);
+  padding: 0.1rem 0.35rem;
+  border-radius: 4px;
+  font-weight: 600;
+}
+
+/* Deleted old study myth text using <del> */
+del {
+  color: var(--color-muted);
+  text-decoration-color: #b91c1c;
+  text-decoration-thickness: 1.5px;
+}
+
+/* Underlined emphasis using <u> */
+u {
+  text-decoration-color: var(--color-sky-accent);
+  text-decoration-thickness: 2px;
+  text-underline-offset: 3px;
+}
+
+.section-intro {
+  max-width: 68ch;
+  color: var(--color-muted);
+  margin-bottom: 2rem;
+}
+
+.eyebrow {
+  display: inline-block;
+  background-color: var(--color-yellow);
+  color: var(--color-navy-dark);
+  font-size: 0.82rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  padding: 0.28rem 0.7rem;
+  border-radius: 999px;
+  margin-bottom: 0.85rem;
+}
+
+/* --------------------------------------------------------------------------
+   4. Header & Responsive Navigation Bar
+   -------------------------------------------------------------------------- */
+.site-header {
+  background-color: var(--color-navy);
+  color: var(--color-white);
+  border-bottom: 4px solid var(--color-yellow-strong);
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  box-shadow: var(--shadow-sm);
+}
+
+.navbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  min-height: 70px;
+  gap: 1rem;
+}
+
+.brand-logo {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.65rem;
+  color: var(--color-white);
+  text-decoration: none;
+  font-weight: 700;
+  font-size: 1.25rem;
+  letter-spacing: -0.01em;
+}
+
+.brand-logo:hover {
+  color: var(--color-yellow);
+}
+
+.brand-badge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 36px;
+  height: 36px;
+  border-radius: var(--radius-sm);
+  background-color: var(--color-yellow);
+  color: var(--color-navy-dark);
+  font-weight: 800;
+  font-size: 1rem;
+}
+
+.nav-links {
+  list-style: none;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  margin: 0;
+  padding: 0;
+}
+
+.nav-link {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 0.5rem 1rem;
+  color: var(--color-white);
+  text-decoration: none;
+  font-weight: 600;
+  border-radius: var(--radius-sm);
+  transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+.nav-link:hover {
+  background-color: rgba(255, 255, 255, 0.14);
+  color: var(--color-yellow);
+}
+
+.nav-link.active {
+  background-color: var(--color-yellow);
+  color: var(--color-navy-dark);
+}
+
+.nav-toggle {
+  display: none;
+  align-items: center;
+  justify-content: center;
+  min-width: 44px;
+  min-height: 44px;
+  padding: 0.45rem 0.75rem;
+  background-color: rgba(255, 255, 255, 0.12);
+  color: var(--color-white);
+  border: 1px solid rgba(255, 255, 255, 0.35);
+  border-radius: var(--radius-sm);
+  font-family: inherit;
+  font-size: 0.95rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.nav-toggle:hover {
+  background-color: rgba(255, 255, 255, 0.22);
+}
+
+/* --------------------------------------------------------------------------
+   5. Buttons & Interactive Controls
+   -------------------------------------------------------------------------- */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+  padding: 0.65rem 1.25rem;
+  border-radius: var(--radius-sm);
+  font-family: inherit;
+  font-size: 0.96rem;
+  font-weight: 600;
+  text-decoration: none;
+  border: 2px solid transparent;
+  cursor: pointer;
+  transition: background-color 0.2s ease, transform 0.15s ease, color 0.2s ease;
+}
+
+.btn:active {
+  transform: translateY(1px);
+}
+
+.btn:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+  transform: none;
+}
+
+.btn-primary {
+  background-color: var(--color-navy);
+  color: var(--color-white);
+}
+
+.btn-primary:hover:not(:disabled) {
+  background-color: var(--color-navy-dark);
+  color: var(--color-yellow);
+}
+
+.btn-secondary {
+  background-color: var(--color-white);
+  color: var(--color-navy);
+  border-color: var(--color-navy);
+}
+
+.btn-secondary:hover:not(:disabled) {
+  background-color: var(--color-sky);
+}
+
+.btn-accent {
+  background-color: var(--color-yellow);
+  color: var(--color-navy-dark);
+  border-color: var(--color-yellow-strong);
+}
+
+.btn-accent:hover:not(:disabled) {
+  background-color: #fde68a;
+}
+
+.btn-group {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+}
+
+/* --------------------------------------------------------------------------
+   6. Page Sections, Hero & Page Banners
+   -------------------------------------------------------------------------- */
+.section {
+  padding: 3rem 0;
+}
+
+.section-alt {
+  background-color: var(--color-sky-soft);
+  border-top: 1px solid var(--color-border);
+  border-bottom: 1px solid var(--color-border);
+}
+
+.hero {
+  background: linear-gradient(135deg, var(--color-white) 0%, var(--color-sky) 100%);
+  border-bottom: 1px solid var(--color-sky-border);
+  padding: 3.25rem 0;
+}
+
+.hero-grid {
+  display: grid;
+  grid-template-columns: 1.15fr 0.95fr;
+  align-items: center;
+  gap: 2.25rem;
+}
+
+.hero-lead {
+  font-size: 1.12rem;
+  color: var(--color-text);
+  margin-bottom: 1.5rem;
+}
+
+.hero-media {
+  background-color: var(--color-white);
+  padding: 0.65rem;
+  border-radius: var(--radius-lg);
+  border: 1px solid var(--color-sky-border);
+  box-shadow: var(--shadow-md);
+}
+
+.hero-media img {
+  border-radius: var(--radius-md);
+  width: 100%;
+  object-fit: cover;
+}
+
+.page-banner {
+  background: linear-gradient(135deg, var(--color-navy) 0%, #244778 100%);
+  color: var(--color-white);
+  padding: 2.5rem 0;
+  border-bottom: 4px solid var(--color-sky-border);
+}
+
+.page-banner h1 {
+  color: var(--color-white);
+  margin-bottom: 0.6rem;
+}
+
+.page-banner p {
+  color: var(--color-sky);
+  max-width: 65ch;
+  margin-bottom: 0;
+}
+
+/* --------------------------------------------------------------------------
+   7. Cards, Quote Section & Benefits Grid (Home Page)
+   -------------------------------------------------------------------------- */
+.intro-panel {
+  background-color: var(--color-white);
+  border: 1px solid var(--color-border);
+  border-left: 6px solid var(--color-navy);
+  border-radius: var(--radius-md);
+  padding: 1.75rem;
+  box-shadow: var(--shadow-sm);
+}
+
+.card-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1.5rem;
+}
+
+.card {
+  background-color: var(--color-white);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  overflow: hidden;
+  box-shadow: var(--shadow-sm);
+  display: flex;
+  flex-direction: column;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.card:hover {
+  transform: translateY(-3px);
+  box-shadow: var(--shadow-md);
+}
+
+.card-image {
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+  border-bottom: 1px solid var(--color-border);
+}
+
+.card-body {
+  padding: 1.25rem;
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+}
+
+.card-tag {
+  display: inline-block;
+  align-self: flex-start;
+  background-color: var(--color-sky);
+  color: var(--color-navy);
+  font-size: 0.78rem;
+  font-weight: 700;
+  padding: 0.2rem 0.6rem;
+  border-radius: 999px;
+  margin-bottom: 0.6rem;
+}
+
+.card-link {
+  margin-top: auto;
+  padding-top: 0.5rem;
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.card-link:hover {
+  text-decoration: underline;
+}
+
+/* Motivational Quote Box */
+.quote-box {
+  background-color: var(--color-white);
+  border: 1px solid var(--color-sky-border);
+  border-left: 6px solid var(--color-yellow-strong);
+  border-radius: var(--radius-md);
+  padding: 2rem;
+  box-shadow: var(--shadow-sm);
+}
+
+.quote-text {
+  font-family: var(--font-serif);
+  font-size: 1.32rem;
+  font-style: italic;
+  color: var(--color-navy);
+  margin-bottom: 0.75rem;
+}
+
+.quote-author {
+  font-weight: 700;
+  color: var(--color-muted);
+  margin-bottom: 1rem;
+}
+
+.quote-note {
+  background-color: var(--color-cream);
+  border-radius: var(--radius-sm);
+  padding: 0.85rem 1rem;
+  border: 1px dashed var(--color-sky-border);
+}
+
+/* Benefits Grid */
+.benefits-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1.25rem;
+}
+
+.benefit-item {
+  background-color: var(--color-white);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  padding: 1.35rem;
+  box-shadow: var(--shadow-sm);
+}
+
+.benefit-number {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  background-color: var(--color-navy);
+  color: var(--color-yellow);
+  font-weight: 700;
+  font-size: 0.9rem;
+  margin-bottom: 0.65rem;
+}
+
+/* --------------------------------------------------------------------------
+   8. Study Tips Page Components (tips.html)
+   -------------------------------------------------------------------------- */
+.tips-stack {
+  display: flex;
+  flex-direction: column;
+  gap: 1.75rem;
+}
+
+.tip-detail-card {
+  display: grid;
+  grid-template-columns: 320px 1fr;
+  gap: 1.5rem;
+  background-color: var(--color-white);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  padding: 1.5rem;
+  box-shadow: var(--shadow-sm);
+  align-items: start;
+}
+
+.tip-detail-media img {
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--color-border);
+}
+
+.example-box {
+  background-color: var(--color-sky-soft);
+  border: 1px solid var(--color-sky-border);
+  border-radius: var(--radius-sm);
+  padding: 0.9rem 1rem;
+  margin-top: 0.75rem;
+}
+
+.pitfall-note {
+  margin-top: 0.75rem;
+  padding-top: 0.65rem;
+  border-top: 1px dashed var(--color-border);
+}
+
+/* Lists Grid (<ul> & <ol>) */
+.lists-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1.5rem;
+}
+
+.list-card {
+  background-color: var(--color-white);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  padding: 1.5rem;
+  box-shadow: var(--shadow-sm);
+}
+
+.styled-list {
+  padding-left: 1.35rem;
+  margin: 0.75rem 0 0;
+}
+
+.styled-list li {
+  margin-bottom: 0.6rem;
+}
+
+/* Nested Description List (<dl>, <dt>, <dd>) */
+.glossary-card {
+  background-color: var(--color-white);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  padding: 1.5rem;
+  box-shadow: var(--shadow-sm);
+}
+
+.glossary-dl {
+  margin: 0;
+}
+
+.glossary-dl > dt {
+  font-weight: 700;
+  color: var(--color-navy);
+  font-size: 1.08rem;
+  margin-top: 1.15rem;
+  padding: 0.35rem 0.75rem;
+  background-color: var(--color-sky);
+  border-left: 4px solid var(--color-navy);
+  border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
+}
+
+.glossary-dl > dt:first-child {
+  margin-top: 0;
+}
+
+.glossary-dl > dd {
+  margin: 0.65rem 0 0.5rem 1.25rem;
+}
+
+.nested-dl {
+  margin: 0.75rem 0 0.25rem;
+  padding: 0.85rem 1rem;
+  background-color: var(--color-cream);
+  border: 1px solid var(--color-border);
+  border-left: 4px solid var(--color-yellow-strong);
+  border-radius: var(--radius-sm);
+}
+
+.nested-dl dt {
+  font-weight: 700;
+  color: var(--color-sky-accent);
+  margin-top: 0.6rem;
+}
+
+.nested-dl dt:first-child {
+  margin-top: 0;
+}
+
+.nested-dl dd {
+  margin: 0.25rem 0 0.4rem 1rem;
+  color: var(--color-text);
+}
+
+/* Media Players & YouTube Iframe */
+.media-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1.5rem;
+}
+
+.media-card {
+  background-color: var(--color-white);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  padding: 1.35rem;
+  box-shadow: var(--shadow-sm);
+}
+
+.media-card-full {
+  grid-column: 1 / -1;
+}
+
+.media-card audio,
+.media-card video {
+  width: 100%;
+  margin-top: 0.5rem;
+  border-radius: var(--radius-sm);
+}
+
+.media-placeholder-note {
+  background-color: var(--color-yellow);
+  color: var(--color-navy-dark);
+  padding: 0.65rem 0.85rem;
+  border-radius: var(--radius-sm);
+  margin-top: 0.75rem;
+  font-size: 0.9rem;
+}
+
+.media-ready-note {
+  background-color: var(--color-sky-soft);
+  border: 1px solid var(--color-sky-border);
+  color: var(--color-navy);
+  padding: 0.65rem 0.85rem;
+  border-radius: var(--radius-sm);
+  margin-top: 0.75rem;
+  font-size: 0.9rem;
+}
+
+.video-embed-wrapper {
+  position: relative;
+  width: 100%;
+  padding-top: 56.25%; /* 16:9 responsive aspect ratio */
+  margin-top: 0.75rem;
+  border-radius: var(--radius-sm);
+  overflow: hidden;
+  border: 1px solid var(--color-border);
+  background-color: var(--color-navy-dark);
+}
+
+.video-embed-wrapper iframe {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  border: 0;
+}
+
+.video-embed-wrapper iframe[hidden],
+.video-embed-fallback[hidden] {
+  display: none;
+}
+
+.video-embed-fallback {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background-color: var(--color-navy-dark);
+}
+
+.video-fallback-thumb {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  opacity: 0.35;
+}
+
+.video-fallback-overlay {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  width: 100%;
+  height: 100%;
+  padding: 1.5rem;
+  background: linear-gradient(
+    180deg,
+    rgba(18, 37, 67, 0.72) 0%,
+    rgba(18, 37, 67, 0.9) 100%
+  );
+}
+
+.video-fallback-overlay h4 {
+  color: var(--color-white);
+  font-size: clamp(1.15rem, 2.2vw, 1.5rem);
+  margin-bottom: 0.5rem;
+}
+
+.video-fallback-overlay p {
+  color: var(--color-sky);
+  max-width: 54ch;
+  margin-bottom: 1.15rem;
+}
+
+.video-fallback-overlay code {
+  background-color: rgba(255, 255, 255, 0.14);
+  color: var(--color-yellow);
+  padding: 0.1rem 0.35rem;
+  border-radius: 4px;
+}
+
+.video-caption-note {
+  margin-top: 0.75rem;
+  margin-bottom: 0;
+  color: var(--color-muted);
+}
+
+/* --------------------------------------------------------------------------
+   9. Study Planner Page Components (planner.html)
+   -------------------------------------------------------------------------- */
+.table-scroll {
+  width: 100%;
+  overflow-x: auto;
+  background-color: var(--color-white);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  padding: 1rem;
+  box-shadow: var(--shadow-sm);
+}
+
+/* Preserves HTML cellspacing attribute visibly via border-collapse: separate */
+.timetable {
+  width: 100%;
+  min-width: 720px;
+  border-collapse: separate;
+  text-align: left;
+}
+
+.timetable caption {
+  caption-side: top;
+  text-align: left;
+  font-weight: 700;
+  color: var(--color-navy);
+  font-size: 1.05rem;
+  margin-bottom: 0.6rem;
+}
+
+.timetable th {
+  background-color: var(--color-navy);
+  color: var(--color-white);
+  font-weight: 700;
+  border-radius: var(--radius-sm);
+}
+
+.timetable td {
+  background-color: var(--color-sky-soft);
+  border: 1px solid var(--color-sky-border);
+  border-radius: var(--radius-sm);
+  vertical-align: top;
+}
+
+.timetable tbody tr:nth-child(even) td {
+  background-color: var(--color-white);
+}
+
+.timetable tbody tr td.slot-time {
+  background-color: var(--color-sky);
+  font-weight: 700;
+  color: var(--color-navy);
+  white-space: nowrap;
+}
+
+.timetable tbody tr td.slot-highlight {
+  background-color: var(--color-yellow);
+  border-color: var(--color-yellow-strong);
+}
+
+/* Interactive Timer & Checklist Grid */
+.planner-tools-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1.5rem;
+}
+
+.tool-card {
+  background-color: var(--color-white);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  padding: 1.5rem;
+  box-shadow: var(--shadow-sm);
+}
+
+.pomodoro-box {
+  text-align: center;
+  background-color: var(--color-sky-soft);
+  border: 1px solid var(--color-sky-border);
+  border-radius: var(--radius-md);
+  padding: 1.5rem 1rem;
+  margin-top: 0.75rem;
+}
+
+.timer-display {
+  font-family: var(--font-mono);
+  font-size: clamp(2.5rem, 5vw, 3.4rem);
+  font-weight: 800;
+  color: var(--color-navy);
+  font-variant-numeric: tabular-nums;
+  line-height: 1.1;
+  margin: 0.5rem 0;
+}
+
+.timer-status {
+  display: inline-block;
+  background-color: var(--color-yellow);
+  color: var(--color-navy-dark);
+  padding: 0.25rem 0.75rem;
+  border-radius: 999px;
+  font-size: 0.88rem;
+  font-weight: 700;
+  margin-bottom: 1rem;
+}
+
+.timer-controls {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 0.65rem;
+}
+
+/* Daily Study Checklist */
+.checklist-progress {
+  display: inline-block;
+  background-color: var(--color-sky);
+  color: var(--color-navy);
+  font-weight: 700;
+  font-size: 0.9rem;
+  padding: 0.35rem 0.75rem;
+  border-radius: 999px;
+  margin-bottom: 0.85rem;
+}
+
+.checklist-items {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.55rem;
+}
+
+.checklist-row {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  min-height: 44px;
+  padding: 0.5rem 0.75rem;
+  background-color: var(--color-cream);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-sm);
+}
+
+.checklist-row input[type="checkbox"] {
+  width: 20px;
+  height: 20px;
+  accent-color: var(--color-navy);
+  cursor: pointer;
+  flex-shrink: 0;
+}
+
+.checklist-row label {
+  cursor: pointer;
+  flex: 1;
+}
+
+.checklist-row.completed {
+  background-color: var(--color-success-bg);
+  border-color: var(--color-success-border);
+}
+
+.checklist-row.completed label {
+  text-decoration: line-through;
+  color: var(--color-muted);
+}
+
+/* Forms Grid & Validation Feedback */
+.forms-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1.5rem;
+  align-items: start;
+}
+
+.form-card {
+  background-color: var(--color-white);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  padding: 1.5rem;
+  box-shadow: var(--shadow-sm);
+}
+
+.form-group {
+  margin-bottom: 1.1rem;
+}
+
+.form-group label {
+  display: block;
+  font-weight: 700;
+  color: var(--color-navy);
+  margin-bottom: 0.35rem;
+}
+
+.form-control {
+  width: 100%;
+  min-height: 44px;
+  padding: 0.6rem 0.8rem;
+  font-family: inherit;
+  font-size: 1rem;
+  color: var(--color-text);
+  background-color: var(--color-white);
+  border: 1.5px solid var(--color-border);
+  border-radius: var(--radius-sm);
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.form-control:focus {
+  border-color: var(--color-sky-accent);
+  box-shadow: 0 0 0 3px rgba(36, 92, 153, 0.16);
+  outline: none;
+}
+
+textarea.form-control {
+  min-height: 115px;
+  resize: vertical;
+}
+
+.input-error {
+  border-color: #dc2626;
+  background-color: var(--color-error-bg);
+}
+
+.field-error {
+  display: block;
+  color: var(--color-error-text);
+  font-size: 0.86rem;
+  font-weight: 600;
+  margin-top: 0.3rem;
+  min-height: 1.1em;
+}
+
+.form-message {
+  margin-top: 1rem;
+  padding: 0.85rem 1rem;
+  border-radius: var(--radius-sm);
+  font-weight: 600;
+  display: none;
+}
+
+.form-message.visible {
+  display: block;
+}
+
+.form-message.success {
+  background-color: var(--color-success-bg);
+  color: var(--color-success-text);
+  border: 1px solid var(--color-success-border);
+}
+
+.form-message.error {
+  background-color: var(--color-error-bg);
+  color: var(--color-error-text);
+  border: 1px solid var(--color-error-border);
+}
+
+.active-goal-card {
+  margin-top: 1.25rem;
+  padding: 1rem;
+  background-color: var(--color-sky-soft);
+  border: 1px solid var(--color-sky-border);
+  border-left: 5px solid var(--color-yellow-strong);
+  border-radius: var(--radius-sm);
+}
+
+/* --------------------------------------------------------------------------
+   10. Footer
+   -------------------------------------------------------------------------- */
+.site-footer {
+  background-color: var(--color-navy-dark);
+  color: var(--color-sky);
+  padding: 2.25rem 0;
+  margin-top: 2rem;
+  border-top: 4px solid var(--color-yellow-strong);
+}
+
+.footer-grid {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1.25rem;
+}
+
+.footer-title {
+  color: var(--color-white);
+  font-size: 1.1rem;
+  font-weight: 700;
+  margin-bottom: 0.25rem;
+}
+
+.footer-links {
+  list-style: none;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem;
+  margin: 0;
+  padding: 0;
+}
+
+.footer-links a {
+  color: var(--color-yellow);
+  text-decoration: none;
+  font-weight: 600;
+}
+
+.footer-links a:hover {
+  text-decoration: underline;
+  color: var(--color-white);
+}
+
+.footer-bottom {
+  margin-top: 1.25rem;
+  padding-top: 1rem;
+  border-top: 1px solid rgba(255, 255, 255, 0.16);
+  color: #cbd5e1;
+}
+
+/* --------------------------------------------------------------------------
+   11. Responsive Breakpoints (Tablet & Mobile)
+   -------------------------------------------------------------------------- */
+@media (max-width: 900px) {
+  .hero-grid,
+  .card-grid,
+  .benefits-grid,
+  .lists-grid,
+  .media-grid,
+  .planner-tools-grid,
+  .forms-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .tip-detail-card {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 640px) {
+  .nav-toggle {
+    display: inline-flex;
+  }
+
+  .nav-links {
+    display: none;
+    flex-direction: column;
+    align-items: stretch;
+    position: absolute;
+    top: 100%;
+    left: 0;
+    right: 0;
+    background-color: var(--color-navy-dark);
+    padding: 0.75rem 1.25rem 1rem;
+    border-bottom: 3px solid var(--color-yellow-strong);
+    box-shadow: var(--shadow-md);
+  }
+
+  .nav-links.open {
+    display: flex;
+  }
+
+  .section,
+  .hero {
+    padding: 2.25rem 0;
+  }
+
+  .tip-detail-card,
+  .tool-card,
+  .form-card,
+  .quote-box,
+  .intro-panel {
+    padding: 1.15rem;
+  }
+
+  .video-embed-wrapper.is-fallback {
+    padding-top: 0;
+  }
+
+  .video-embed-wrapper.is-fallback .video-embed-fallback {
+    position: relative;
+    min-height: 260px;
+  }
+}

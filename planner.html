@@ -1,0 +1,485 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <!-- Document metadata and shared stylesheet -->
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="Organize your week with StudyNest's study timetable, Pomodoro focus timer, daily checklist, study goal tracker, and feedback form."
+    />
+    <title>StudyNest | Study Planner &amp; Focus Hub</title>
+    <link
+      rel="icon"
+      type="image/svg+xml"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%231b365d'/%3E%3Ctext x='50%25' y='56%25' text-anchor='middle' font-family='Arial,sans-serif' font-weight='bold' font-size='28' fill='%23fff3b0'%3ESN%3C/text%3E%3C/svg%3E"
+    />
+    <link rel="stylesheet" href="css/style.css" />
+  </head>
+  <body>
+    <a class="skip-link" href="#main-content">Skip to main content</a>
+
+    <!-- ==================== SITE HEADER & NAVIGATION ==================== -->
+    <header class="site-header">
+      <div class="container">
+        <nav class="navbar" aria-label="Main navigation">
+          <a class="brand-logo" href="index.html">
+            <span class="brand-badge" aria-hidden="true">SN</span>
+            <span>StudyNest</span>
+          </a>
+
+          <button
+            id="nav-toggle"
+            class="nav-toggle"
+            type="button"
+            aria-expanded="false"
+            aria-controls="nav-links"
+          >
+            Menu
+          </button>
+
+          <ul id="nav-links" class="nav-links">
+            <li><a class="nav-link" href="index.html">Home</a></li>
+            <li><a class="nav-link" href="tips.html">Study Tips</a></li>
+            <li>
+              <a
+                class="nav-link active"
+                href="planner.html"
+                aria-current="page"
+                >Study Planner</a
+              >
+            </li>
+          </ul>
+        </nav>
+      </div>
+    </header>
+
+    <!-- ==================== MAIN CONTENT ==================== -->
+    <main id="main-content">
+      <!-- Page Banner -->
+      <section class="page-banner">
+        <div class="container">
+          <h1>Weekly Study Planner &amp; Focus Hub</h1>
+          <p>
+            Turn good intentions into a balanced weekly routine. Follow the
+            timetable, run a 25-minute Pomodoro timer, check off daily habits,
+            and set your study goal.
+          </p>
+        </div>
+      </section>
+
+      <!-- Weekly Study Timetable (HTML Table with cellpadding & cellspacing) -->
+      <section class="section" id="weekly-timetable">
+        <div class="container">
+          <h2>Weekly Study Timetable</h2>
+          <p class="section-intro">
+            Balanced morning, afternoon, and evening blocks designed for a
+            first-year Computer Science schedule. Highlighted blocks mark
+            <mark data-mark="priority-review">high-priority active review</mark>
+            sessions.
+          </p>
+
+          <div class="table-scroll">
+            <table class="timetable" cellpadding="10" cellspacing="6">
+              <caption>
+                Sample Weekly Study Schedule (Monday &ndash; Sunday)
+              </caption>
+              <thead>
+                <tr>
+                  <th scope="col">Time Slot</th>
+                  <th scope="col">Monday</th>
+                  <th scope="col">Tuesday</th>
+                  <th scope="col">Wednesday</th>
+                  <th scope="col">Thursday</th>
+                  <th scope="col">Friday</th>
+                  <th scope="col">Saturday</th>
+                  <th scope="col">Sunday</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td class="slot-time">07:30 &ndash; 08:30</td>
+                  <td class="slot-highlight">
+                    <strong>Math Review</strong><br />
+                    <small>Active Recall quiz</small>
+                  </td>
+                  <td>Programming Basics</td>
+                  <td class="slot-highlight">
+                    <strong>Discrete Math</strong><br />
+                    <small>Problem drills</small>
+                  </td>
+                  <td>HTML &amp; CSS Practice</td>
+                  <td>Lab Notes Summary</td>
+                  <td>Mock Quiz Practice</td>
+                  <td>Sleep In &amp; Rest</td>
+                </tr>
+                <tr>
+                  <td class="slot-time">16:00 &ndash; 17:30</td>
+                  <td>C / Python Coding Lab</td>
+                  <td class="slot-highlight">
+                    <strong>Data Structures</strong><br />
+                    <small>Spaced flashcards</small>
+                  </td>
+                  <td>Digital Logic</td>
+                  <td>Algorithm Tracing</td>
+                  <td class="slot-highlight">
+                    <strong>Web Dev Project</strong><br />
+                    <small>Build &amp; test pages</small>
+                  </td>
+                  <td>Mind Map Revision</td>
+                  <td>Plan Next Week</td>
+                </tr>
+                <tr>
+                  <td class="slot-time">19:30 &ndash; 20:30</td>
+                  <td>Cornell Note Cleanup</td>
+                  <td>Reading &amp; Flashcards</td>
+                  <td>Pomodoro Lab Review</td>
+                  <td>Peer Study Check-in</td>
+                  <td>Light Flashcard Pass</td>
+                  <td>Free Evening</td>
+                  <td>Organize Backpack &amp; Desk</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- Interactive Pomodoro Timer & Daily Checklist -->
+      <section class="section section-alt" id="focus-tools">
+        <div class="container">
+          <h2>Focus Timer &amp; Daily Checklist</h2>
+          <p class="section-intro">
+            Use these interactive Vanilla JavaScript tools during your study
+            sessions.
+          </p>
+
+          <div class="planner-tools-grid">
+            <!-- Pomodoro Focus Timer -->
+            <div class="tool-card" id="pomodoro-tool">
+              <h3>Pomodoro Focus Timer</h3>
+              <p>
+                Commit to one distraction-free 25-minute block, then take a
+                5-minute break.
+              </p>
+
+              <div class="pomodoro-box">
+                <span id="timer-status" class="timer-status" aria-live="polite">
+                  Ready for a 25-minute focus sprint
+                </span>
+                <div id="timer-display" class="timer-display" aria-live="off">
+                  25:00
+                </div>
+                <div class="timer-controls">
+                  <button
+                    id="timer-start"
+                    class="btn btn-primary"
+                    type="button"
+                  >
+                    Start
+                  </button>
+                  <button
+                    id="timer-pause"
+                    class="btn btn-secondary"
+                    type="button"
+                    disabled
+                  >
+                    Pause
+                  </button>
+                  <button id="timer-reset" class="btn btn-accent" type="button">
+                    Reset
+                  </button>
+                </div>
+              </div>
+
+              <div class="pitfall-note">
+                <h4>How to Pair Timer &amp; Tasks</h4>
+                <h5>Pick One Concrete Deliverable</h5>
+                <p>
+                  Before clicking Start, decide what finished looks like (for
+                  example, &ldquo;solve 4 recursion exercises&rdquo;).
+                </p>
+                <h6>Built with Vanilla JavaScript setInterval()</h6>
+              </div>
+            </div>
+
+            <!-- Daily Study Checklist -->
+            <div class="tool-card">
+              <h3>Daily Study Checklist</h3>
+              <p>
+                Check off each habit as you finish it today to track your daily
+                progress.
+              </p>
+
+              <div
+                id="checklist-progress"
+                class="checklist-progress"
+                aria-live="polite"
+              >
+                0 of 6 tasks completed today
+              </div>
+
+              <ul id="study-checklist" class="checklist-items">
+                <li class="checklist-row">
+                  <input
+                    type="checkbox"
+                    id="task-1"
+                    class="study-checkbox"
+                  />
+                  <label for="task-1"
+                    >Clear desk and silence phone notifications</label
+                  >
+                </li>
+                <li class="checklist-row">
+                  <input
+                    type="checkbox"
+                    id="task-2"
+                    class="study-checkbox"
+                  />
+                  <label for="task-2"
+                    >Complete one 25-minute Pomodoro sprint</label
+                  >
+                </li>
+                <li class="checklist-row">
+                  <input
+                    type="checkbox"
+                    id="task-3"
+                    class="study-checkbox"
+                  />
+                  <label for="task-3"
+                    >Review today&rsquo;s lecture notes with Active Recall</label
+                  >
+                </li>
+                <li class="checklist-row">
+                  <input
+                    type="checkbox"
+                    id="task-4"
+                    class="study-checkbox"
+                  />
+                  <label for="task-4"
+                    >Solve at least 3 practice problems or coding tasks</label
+                  >
+                </li>
+                <li class="checklist-row">
+                  <input
+                    type="checkbox"
+                    id="task-5"
+                    class="study-checkbox"
+                  />
+                  <label for="task-5"
+                    >Update spaced repetition flashcards</label
+                  >
+                </li>
+                <li class="checklist-row">
+                  <input
+                    type="checkbox"
+                    id="task-6"
+                    class="study-checkbox"
+                  />
+                  <label for="task-6"
+                    >Write tomorrow&rsquo;s top study goal before bed</label
+                  >
+                </li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Study Goal Form & Feedback Form -->
+      <section class="section" id="planner-forms">
+        <div class="container">
+          <h2>Set Your Goal &amp; Share Feedback</h2>
+          <p class="section-intro">
+            Define this week&rsquo;s primary academic target and tell us which
+            StudyNest guides helped you most.
+          </p>
+
+          <div class="forms-grid">
+            <!-- Study Goal Form -->
+            <div class="form-card">
+              <h3>Weekly Study Goal Form</h3>
+              <p>
+                Write down one specific study goal and weekly hour target to
+                stay accountable.
+              </p>
+
+              <form id="study-goal-form" novalidate>
+                <div class="form-group">
+                  <label for="goal-title">Primary Study Goal</label>
+                  <input
+                    type="text"
+                    id="goal-title"
+                    name="goalTitle"
+                    class="form-control"
+                    placeholder="e.g., Master HTML5 forms and CSS Flexbox"
+                    required
+                  />
+                  <span id="goal-title-error" class="field-error"></span>
+                </div>
+
+                <div class="form-group">
+                  <label for="goal-hours">Target Weekly Hours</label>
+                  <input
+                    type="number"
+                    id="goal-hours"
+                    name="goalHours"
+                    class="form-control"
+                    min="1"
+                    max="60"
+                    placeholder="e.g., 12"
+                    required
+                  />
+                  <span id="goal-hours-error" class="field-error"></span>
+                </div>
+
+                <button type="submit" class="btn btn-primary">
+                  Save Study Goal
+                </button>
+
+                <div
+                  id="goal-message"
+                  class="form-message"
+                  role="status"
+                  aria-live="polite"
+                ></div>
+              </form>
+
+              <div class="active-goal-card">
+                <strong>Current Active Goal:</strong>
+                <p id="active-goal-text">
+                  &ldquo;Complete Web Technologies Module 1 &amp; 2&rdquo;
+                  &mdash; Target: 10 focused hours this week.
+                </p>
+              </div>
+            </div>
+
+            <!-- Feedback Form (Required Fields: Name, Email, Subject <select>, Message <textarea>, Submit <button>) -->
+            <div class="form-card">
+              <h3>Student Feedback Form</h3>
+              <p>
+                Have a study tip suggestion or feedback on StudyNest? Send a
+                quick note below.
+              </p>
+
+              <form id="feedback-form" novalidate>
+                <div class="form-group">
+                  <label for="student-name">Full Name</label>
+                  <input
+                    type="text"
+                    id="student-name"
+                    name="studentName"
+                    class="form-control"
+                    placeholder="Enter your name"
+                    autocomplete="name"
+                    required
+                  />
+                  <span id="name-error" class="field-error"></span>
+                </div>
+
+                <div class="form-group">
+                  <label for="student-email">Email Address</label>
+                  <input
+                    type="email"
+                    id="student-email"
+                    name="studentEmail"
+                    class="form-control"
+                    placeholder="student@college.edu"
+                    autocomplete="email"
+                    required
+                  />
+                  <span id="email-error" class="field-error"></span>
+                </div>
+
+                <div class="form-group">
+                  <label for="study-subject">Select Study Subject</label>
+                  <select
+                    id="study-subject"
+                    name="studySubject"
+                    class="form-control"
+                    required
+                  >
+                    <option value="">-- Choose a Subject --</option>
+                    <option value="Web Development (HTML/CSS/JS)">
+                      Web Development (HTML/CSS/JS)
+                    </option>
+                    <option value="Programming &amp; Algorithms">
+                      Programming &amp; Algorithms
+                    </option>
+                    <option value="Discrete Mathematics">
+                      Discrete Mathematics
+                    </option>
+                    <option value="Data Structures">Data Structures</option>
+                    <option value="General Study Habits">
+                      General Study Habits
+                    </option>
+                  </select>
+                  <span id="subject-error" class="field-error"></span>
+                </div>
+
+                <div class="form-group">
+                  <label for="feedback-text">Feedback Message</label>
+                  <textarea
+                    id="feedback-text"
+                    name="feedbackText"
+                    class="form-control"
+                    placeholder="Share how you use StudyNest or suggest a new tip..."
+                    required
+                  ></textarea>
+                  <span id="text-error" class="field-error"></span>
+                </div>
+
+                <button
+                  type="submit"
+                  id="feedback-submit"
+                  class="btn btn-primary"
+                >
+                  Submit Feedback
+                </button>
+
+                <div
+                  id="feedback-status"
+                  class="form-message"
+                  role="status"
+                  aria-live="polite"
+                ></div>
+              </form>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- ==================== SITE FOOTER ==================== -->
+    <footer class="site-footer">
+      <div class="container">
+        <div class="footer-grid">
+          <div>
+            <div class="footer-title">StudyNest</div>
+            <p>
+              Practical study tips, concentration tools, and weekly planning for
+              students.
+            </p>
+          </div>
+
+          <nav aria-label="Footer navigation">
+            <ul class="footer-links">
+              <li><a href="index.html">Home</a></li>
+              <li><a href="tips.html">Study Tips</a></li>
+              <li><a href="planner.html">Study Planner</a></li>
+            </ul>
+          </nav>
+        </div>
+
+        <div class="footer-bottom">
+          <small>
+            &copy; 2026 StudyNest. Built with pure HTML5, CSS3, and Vanilla
+            JavaScript for a college web assignment.
+          </small>
+        </div>
+      </div>
+    </footer>
+
+    <script src="js/script.js"></script>
+  </body>
+</html>

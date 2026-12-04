@@ -1,0 +1,296 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <!-- Document character encoding and responsive viewport metadata -->
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="StudyNest is a student blog for study tips, concentration methods, and weekly study planning."
+    />
+    <meta name="author" content="StudyNest Student Editorial Team" />
+    <title>StudyNest | Home - Study Smarter, Not Harder</title>
+
+    <!-- Link to inline SVG favicon and shared external CSS stylesheet -->
+    <link
+      rel="icon"
+      type="image/svg+xml"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%231b365d'/%3E%3Ctext x='50%25' y='56%25' text-anchor='middle' font-family='Arial,sans-serif' font-weight='bold' font-size='28' fill='%23fff3b0'%3ESN%3C/text%3E%3C/svg%3E"
+    />
+    <link rel="stylesheet" href="css/style.css" />
+  </head>
+  <body>
+    <!-- Keyboard accessibility skip link -->
+    <a class="skip-link" href="#main-content">Skip to main content</a>
+
+    <!-- ==================== SITE HEADER & NAVIGATION ==================== -->
+    <header class="site-header">
+      <div class="container">
+        <nav class="navbar" aria-label="Main navigation">
+          <a class="brand-logo" href="index.html">
+            <span class="brand-badge" aria-hidden="true">SN</span>
+            <span>StudyNest</span>
+          </a>
+
+          <button
+            id="nav-toggle"
+            class="nav-toggle"
+            type="button"
+            aria-expanded="false"
+            aria-controls="nav-links"
+          >
+            Menu
+          </button>
+
+          <ul id="nav-links" class="nav-links">
+            <li>
+              <a class="nav-link active" href="index.html" aria-current="page"
+                >Home</a
+              >
+            </li>
+            <li><a class="nav-link" href="tips.html">Study Tips</a></li>
+            <li><a class="nav-link" href="planner.html">Study Planner</a></li>
+          </ul>
+        </nav>
+      </div>
+    </header>
+
+    <!-- ==================== MAIN PAGE CONTENT ==================== -->
+    <main id="main-content">
+      <!-- Hero Section -->
+      <section class="hero" id="hero-section">
+        <div class="container hero-grid">
+          <div class="hero-content">
+            <span class="eyebrow">Student Study Blog &amp; Focus Guide</span>
+            <h1>Study Smarter, Not Harder</h1>
+            <p class="hero-lead">
+              Welcome to <strong>StudyNest</strong>, your calm corner of the
+              web for building
+              <mark data-mark="hero-focus">focused study habits</mark> that
+              actually stick. Learn how to remember more in less time and finish
+              your semester with <em>clarity</em> instead of panic.
+            </p>
+            <div class="btn-group">
+              <a class="btn btn-primary" href="tips.html">Explore Study Tips</a>
+              <a class="btn btn-secondary" href="planner.html"
+                >Open Study Planner</a
+              >
+            </div>
+          </div>
+
+          <div class="hero-media">
+            <img
+              src="images/hero-study-desk.png"
+              alt="Organized college study desk with an open notebook, textbooks, lamp, coffee mug, and sticky notes"
+            />
+          </div>
+        </div>
+      </section>
+
+      <!-- Short Introduction to StudyNest -->
+      <section class="section" id="about-studynest">
+        <div class="container">
+          <h2>Why StudyNest Exists</h2>
+          <div class="intro-panel">
+            <p>
+              Most college students spend hours re-reading slides and still
+              freeze during exams. Instead of
+              <del>all-night cramming sessions</del>, StudyNest promotes
+              <strong>science-backed learning methods</strong> built around
+              <b>three core pillars</b>: <i>memory retrieval</i>,
+              <u>consistent daily planning</u>, and deep distraction-free
+              attention.
+            </p>
+            <p>
+              Whether you are preparing for first-year Computer Science
+              midterms or organizing weekly lab assignments, our guides turn
+              overwhelming syllabi into
+              <mark data-mark="manageable-steps">clear, manageable steps</mark>.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <!-- Featured Study Tip Cards -->
+      <section class="section section-alt" id="featured-tips">
+        <div class="container">
+          <h2>Featured Study Tips</h2>
+          <p class="section-intro">
+            Start with these three high-impact techniques before diving into the
+            full library on our Study Tips page.
+          </p>
+
+          <div class="card-grid">
+            <!-- Card 1: Active Recall -->
+            <article class="card">
+              <img
+                class="card-image"
+                src="images/active-recall.png"
+                alt="Illustration of fanned study flashcards, a closed navy textbook, and a recall practice sheet"
+              />
+              <div class="card-body">
+                <span class="card-tag">Memory</span>
+                <h3>Active Recall</h3>
+                <p>
+                  Close your textbook and test yourself from memory. Retrieving
+                  answers builds much stronger neural pathways than passive
+                  reading.
+                </p>
+                <a class="card-link" href="tips.html#active-recall"
+                  >Read Active Recall Guide &rarr;</a
+                >
+              </div>
+            </article>
+
+            <!-- Card 2: Pomodoro Technique -->
+            <article class="card">
+              <img
+                class="card-image"
+                src="images/pomodoro-technique.png"
+                alt="Illustration of a navy round desk timer set beside a lined study notebook and tea mug"
+              />
+              <div class="card-body">
+                <span class="card-tag">Concentration</span>
+                <h3>Pomodoro Technique</h3>
+                <p>
+                  Work in crisp 25-minute sprints followed by a 5-minute break
+                  so procrastination shrinks and focus stays fresh.
+                </p>
+                <a class="card-link" href="tips.html#pomodoro"
+                  >Read Pomodoro Guide &rarr;</a
+                >
+              </div>
+            </article>
+
+            <!-- Card 3: Spaced Repetition -->
+            <article class="card">
+              <img
+                class="card-image"
+                src="images/spaced-repetition.png"
+                alt="Illustration of a desk calendar showing spaced review intervals with index cards"
+              />
+              <div class="card-body">
+                <span class="card-tag">Retention</span>
+                <h3>Spaced Repetition</h3>
+                <p>
+                  Review key concepts on Day 1, Day 3, Day 7, and Day 14 to beat
+                  forgetting long before exam week arrives.
+                </p>
+                <a class="card-link" href="tips.html#spaced-repetition"
+                  >Read Spaced Repetition Guide &rarr;</a
+                >
+              </div>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- Motivational Quote Section -->
+      <section class="section" id="motivation-section">
+        <div class="container">
+          <h2>Daily Motivation for Students</h2>
+          <div class="quote-box">
+            <blockquote class="quote-text">
+              &ldquo;Success is the sum of small efforts, repeated day in and
+              day out.&rdquo;
+            </blockquote>
+            <p class="quote-author">&mdash; Robert Collier</p>
+
+            <!-- Nested heading hierarchy demonstrating h3 through h6 -->
+            <div class="quote-note">
+              <h3>Why Small Daily Sessions Beat Marathon Cramming</h3>
+              <h4>Turning 45 Focused Minutes into Long-Term Mastery</h4>
+              <h5>Before You Open Your Laptop Today</h5>
+              <p>
+                Pick one topic, silence phone notifications, and finish one
+                honest review block before checking messages.
+              </p>
+              <h6>StudyNest Editorial Note &bull; Focus Habit Series</h6>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Benefits of Effective Studying -->
+      <section class="section section-alt" id="study-benefits">
+        <div class="container">
+          <h2>Benefits of Effective Studying</h2>
+          <p class="section-intro">
+            Learning how to learn improves far more than your semester GPA.
+          </p>
+
+          <div class="benefits-grid">
+            <div class="benefit-item">
+              <span class="benefit-number" aria-hidden="true">1</span>
+              <h3>Higher Long-Term Retention</h3>
+              <p>
+                Testing yourself with <strong>Active Recall</strong> keeps
+                definitions, algorithms, and formulas sharp weeks after class.
+              </p>
+            </div>
+
+            <div class="benefit-item">
+              <span class="benefit-number" aria-hidden="true">2</span>
+              <h3>Less Pre-Exam Stress</h3>
+              <p>
+                Consistent spaced review means finals become a calm revision
+                week instead of a sleepless emergency.
+              </p>
+            </div>
+
+            <div class="benefit-item">
+              <span class="benefit-number" aria-hidden="true">3</span>
+              <h3>More Free Time for Hobbies</h3>
+              <p>
+                When you remove multitasking, two focused hours outperform five
+                distracted hours &mdash; giving your evenings back.
+              </p>
+            </div>
+
+            <div class="benefit-item">
+              <span class="benefit-number" aria-hidden="true">4</span>
+              <h3>Stronger Problem-Solving Confidence</h3>
+              <p>
+                Organized notes and visual mind maps help you connect
+                <em>why</em> concepts work rather than memorizing blindly.
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- ==================== SITE FOOTER ==================== -->
+    <footer class="site-footer">
+      <div class="container">
+        <div class="footer-grid">
+          <div>
+            <div class="footer-title">StudyNest</div>
+            <p>
+              Practical study tips, concentration tools, and weekly planning for
+              students.
+            </p>
+          </div>
+
+          <nav aria-label="Footer navigation">
+            <ul class="footer-links">
+              <li><a href="index.html">Home</a></li>
+              <li><a href="tips.html">Study Tips</a></li>
+              <li><a href="planner.html">Study Planner</a></li>
+            </ul>
+          </nav>
+        </div>
+
+        <div class="footer-bottom">
+          <small>
+            &copy; 2026 StudyNest. Built with pure HTML5, CSS3, and Vanilla
+            JavaScript for a college web assignment.
+          </small>
+        </div>
+      </div>
+    </footer>
+
+    <!-- Shared JavaScript file -->
+    <script src="js/script.js"></script>
+  </body>
+</html>
