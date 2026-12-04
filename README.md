@@ -25,8 +25,7 @@ StudyNest/
 │   ├── focus-study-ambience.mp3
 │   ├── study-tips-walkthrough.mp4
 │   └── MEDIA_GUIDE.txt
-├── README.md
-└── README.txt
+└── README.md
 ```
 
 ## Running Locally
