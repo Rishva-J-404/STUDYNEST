@@ -23,8 +23,7 @@ StudyNest/
 │   └── ... (local PNG illustrations)
 ├── media/
 │   ├── focus-study-ambience.mp3
-│   ├── study-tips-walkthrough.mp4
-│   └── MEDIA_GUIDE.txt
+│   └── study-tips-walkthrough.mp4
 └── README.md
 ```
 
